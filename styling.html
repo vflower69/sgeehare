@@ -12,12 +12,15 @@
     <meta name="theme-color" content="#F8F4EA">
 
     <link rel="stylesheet" href="assets/styling.css">
+    <link rel="stylesheet" href="assets/cart.css">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500&family=Noto+Serif+SC:wght@300;400&display=swap"
         rel="stylesheet">
+    <!-- Stripe.js must load from Stripe (never self-hosted) -->
+    <script src="https://js.stripe.com/dahlia/stripe.js"></script>
 </head>
 
 <body>
@@ -55,14 +58,19 @@
 
                     <div class="frame">
                         <img src="images/sugi-styling-paste.jpg"
-                            alt="SUGi Styling Paste in an ivory jar with champagne-gold lid"
+                            alt="Moissanite Orichalcum Styling Paste in an ivory jar with champagne-gold lid"
                             loading="lazy"
                             onerror="this.hidden = true">
                     </div>
 
-                    <h2 class="gold-text">SUGi Styling Paste</h2>
+                    <h2 class="gold-text"><span lang="zh-Hans">莫桑山铜</span> Moissanite Orichalcum Styling Paste</h2>
 
                     <p class="keywords">Flexible Hold · Natural Finish · Mess Free</p>
+
+                    <p class="price" data-price="styling-paste"></p>
+
+                    <button class="gold-button add-to-cart" type="button" data-add-to-cart="styling-paste">Add to cart</button>
+
 
                 </article>
 
@@ -155,6 +163,8 @@
 
     </dialog>
 
+    <script src="assets/products.js"></script>
+    <script src="assets/cart.js"></script>
     <script src="assets/styling.js"></script>
 
 </body>
