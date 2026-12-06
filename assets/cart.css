@@ -1,0 +1,376 @@
+/* SUGi Hair, shopping cart (shared by every page).
+   Uses the colour and font variables each page already defines. */
+
+/* ---------- Header bag button ---------- */
+
+.cart-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-left: -0.5rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--gold-text);
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.cart-button:hover,
+.cart-button:focus-visible {
+    color: var(--gold-deep);
+}
+
+.cart-count {
+    position: absolute;
+    top: 0.2rem;
+    right: 0.1rem;
+    min-width: 1.1rem;
+    height: 1.1rem;
+    padding: 0 0.25rem;
+    border-radius: 999px;
+    background: var(--gold-deep);
+    color: var(--ivory);
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    font-weight: 500;
+    line-height: 1.1rem;
+    text-align: center;
+}
+
+.cart-count[hidden] {
+    display: none;
+}
+
+/* ---------- Product page: price and button ---------- */
+
+.price {
+    margin: 0.2rem 0 0.9rem;
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    color: var(--gold-text);
+}
+
+.add-to-cart {
+    margin-top: 0.4rem;
+}
+
+/* ---------- Drawer ---------- */
+
+.cart-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: auto;
+    bottom: 0;
+    width: min(26rem, 100vw);
+    max-width: 100vw;
+    height: 100%;
+    max-height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-left: 1px solid var(--line);
+    background: var(--ivory);
+    color: var(--ink);
+    overflow: hidden;
+}
+
+.cart-drawer::backdrop {
+    background: rgba(58, 49, 40, 0.35);
+}
+
+.cart-drawer[open] {
+    animation: cart-slide 0.3s ease;
+}
+
+@keyframes cart-slide {
+    from { transform: translateX(2rem); opacity: 0; }
+    to { transform: none; opacity: 1; }
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+.cart-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.75rem 1.75rem 1.5rem;
+}
+
+.cart-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.cart-head h2 {
+    margin: 0;
+    font-size: 1.9rem;
+    font-weight: 400;
+}
+
+.cart-close,
+.cart-remove,
+.cart-qty button {
+    border: 0;
+    background: transparent;
+    color: var(--gold-text);
+    font-family: var(--sans);
+    cursor: pointer;
+}
+
+.cart-close {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+}
+
+.cart-empty {
+    margin: 3rem 0;
+    text-align: center;
+    color: var(--ink-soft);
+    font-weight: 300;
+}
+
+.cart-empty[hidden],
+.cart-lines[hidden],
+.cart-foot[hidden] {
+    display: none;
+}
+
+.cart-lines {
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.cart-line {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr auto;
+    gap: 1rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.cart-thumb {
+    width: 4.5rem;
+    height: 5.6rem;
+    object-fit: cover;
+    background: var(--ivory-deep);
+}
+
+.cart-name {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    line-height: 1.25;
+    color: var(--gold-deep);
+}
+
+.cart-unit {
+    margin: 0.2rem 0 0.6rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+}
+
+.cart-qty {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--line);
+}
+
+.cart-qty button {
+    width: 2.2rem;
+    height: 2.2rem;
+    font-size: 1.05rem;
+}
+
+.cart-qty button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.cart-qty-num {
+    min-width: 1.8rem;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.cart-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+
+.cart-line-total {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--ink);
+}
+
+.cart-remove {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+}
+
+.cart-foot {
+    padding-top: 1.25rem;
+}
+
+.cart-subtotal {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    color: var(--gold-deep);
+}
+
+.cart-note {
+    margin: 0.35rem 0 1.25rem;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    font-weight: 300;
+}
+
+.cart-checkout {
+    width: 100%;
+}
+
+.cart-checkout:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.cart-error {
+    margin: 0.9rem 0 0;
+    color: #B3261E;
+    font-size: 0.88rem;
+}
+
+.cart-error:empty {
+    display: none;
+}
+
+.cart-button:focus-visible,
+.cart-drawer button:focus-visible {
+    outline: 2px solid var(--gold-deep);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cart-drawer[open] { animation: none; }
+}
+
+@media (max-width: 600px) {
+    /* On phones the header stacks and centres; keep the bag in the corner. */
+    .header .cart-button {
+        position: absolute;
+        top: 0.6rem;
+        right: 0.75rem;
+        margin: 0;
+    }
+
+    .cart-panel {
+        padding: 1.25rem 1.1rem 1.1rem;
+    }
+
+    .cart-line {
+        grid-template-columns: 3.8rem 1fr auto;
+        gap: 0.8rem;
+    }
+
+    .cart-thumb {
+        width: 3.8rem;
+        height: 4.8rem;
+    }
+}
+
+/* Keep the logo on one line when the header gets crowded. */
+.header .logo {
+    white-space: nowrap;
+}
+
+/* ---------- Stripe payment form inside the bag ---------- */
+
+.cart-drawer.is-paying {
+    width: min(34rem, 100vw);
+}
+
+.cart-checkout-view {
+    flex: 1;
+    overflow-y: auto;
+    padding-top: 1rem;
+}
+
+.cart-checkout-view[hidden] {
+    display: none;
+}
+
+.cart-back {
+    margin-bottom: 1rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--gold-text);
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+    cursor: pointer;
+}
+
+/* Base button look, for pages whose own stylesheet has no .gold-button. */
+.add-to-cart,
+.cart-checkout {
+    display: inline-block;
+    padding: 0.85rem 2.2rem;
+    border: 1px solid var(--gold-text);
+    border-radius: 0;
+    background: transparent;
+    color: var(--gold-text);
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.add-to-cart:hover,
+.add-to-cart:focus-visible,
+.cart-checkout:hover:not(:disabled),
+.cart-checkout:focus-visible {
+    background: var(--gold-deep);
+    border-color: var(--gold-deep);
+    color: var(--ivory);
+}
+
+.swatch .price {
+    margin: 0.6rem 0 0.7rem;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+.swatch .add-to-cart {
+    display: block;
+    margin: 0 auto;
+}
