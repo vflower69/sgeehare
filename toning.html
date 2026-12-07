@@ -12,12 +12,15 @@
     <meta name="theme-color" content="#F8F4EA">
 
     <link rel="stylesheet" href="assets/toning.css">
+    <link rel="stylesheet" href="assets/cart.css">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap"
         rel="stylesheet">
+    <!-- Stripe.js must load from Stripe (never self-hosted) -->
+    <script src="https://js.stripe.com/dahlia/stripe.js"></script>
 </head>
 
 <body>
@@ -66,6 +69,11 @@
                         A purple toning shampoo that gently cleanses while removing brassiness, enhancing cool tones, and restoring shine
                     </p>
 
+                    <p class="price" data-price="purple-toning-shampoo"></p>
+
+                    <button class="gold-button add-to-cart" type="button" data-add-to-cart="purple-toning-shampoo">Add to cart</button>
+
+
                 </article>
 
                 <article class="product">
@@ -82,6 +90,11 @@
                     <p>
                         A purple toning conditioner that detangles and softens while removing brassiness and enhancing cool tones, creating softer smoother hair
                     </p>
+
+                    <p class="price" data-price="purple-toning-conditioner"></p>
+
+                    <button class="gold-button add-to-cart" type="button" data-add-to-cart="purple-toning-conditioner">Add to cart</button>
+
 
                 </article>
 
@@ -174,6 +187,8 @@
 
     </dialog>
 
+    <script src="assets/products.js"></script>
+    <script src="assets/cart.js"></script>
     <script src="assets/toning.js"></script>
 
 </body>
