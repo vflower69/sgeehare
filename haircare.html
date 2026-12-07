@@ -12,12 +12,15 @@
     <meta name="theme-color" content="#F8F4EA">
 
     <link rel="stylesheet" href="assets/haircare.css">
+    <link rel="stylesheet" href="assets/cart.css">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap"
         rel="stylesheet">
+    <!-- Stripe.js must load from Stripe (never self-hosted) -->
+    <script src="https://js.stripe.com/dahlia/stripe.js"></script>
 </head>
 
 <body>
@@ -34,6 +37,7 @@
             <a href="fivecolor.html">Five-Color Collection</a>
             <a href="temple.html">Temple of Heaven Collection</a>
             <a href="tea.html">Famous Tea Collection</a>
+            <a href="styling.html">Styling</a>
         </nav>
 
     </header>
@@ -66,11 +70,12 @@
                     <p class="keywords">Gentle cleansing · Scalp freshness · Natural shine</p>
 
                     <p>
-                        A low-stripping, luxurious daily or frequent-use shampoo
-                        that removes oil, sweat, styling residue, and everyday
-                        buildup while leaving hair soft and manageable rather
-                        than squeaky or dry.
+                        A low-stripping, luxurious daily or frequent-use shampoo that removes oil, sweat, styling residue, and everyday buildup while leaving hair soft and manageable rather than squeaky or dry.
                     </p>
+
+                    <p class="price" data-price="silk-shampoo"></p>
+
+                    <button class="gold-button add-to-cart" type="button" data-add-to-cart="silk-shampoo">Add to cart</button>
 
                 </article>
 
@@ -88,10 +93,12 @@
                     <p class="keywords">Detangling · Smoothness · Fluid movement</p>
 
                     <p>
-                        A silky, easily distributed conditioner that reduces
-                        friction, improves combability, softens the lengths, and
-                        helps hair look polished without a heavy, coated finish.
+                        A silky, easily distributed conditioner that reduces friction, improves combability, softens the lengths, and helps hair look polished without a heavy, coated finish.
                     </p>
+
+                    <p class="price" data-price="silk-conditioner"></p>
+
+                    <button class="gold-button add-to-cart" type="button" data-add-to-cart="silk-conditioner">Add to cart</button>
 
                 </article>
 
@@ -131,6 +138,10 @@
                         Step three of <a href="index.html#ritual">the ritual</a>: Illuminate
                     </p>
 
+                    <p class="price" data-price="silk-elixir"></p>
+
+                    <button class="gold-button add-to-cart" type="button" data-add-to-cart="silk-elixir">Add to cart</button>
+
                 </article>
 
                 <article class="product">
@@ -153,6 +164,10 @@
                         Step two of <a href="index.html#ritual">the ritual</a>: Protect
                     </p>
 
+                    <p class="price" data-price="imperial-oil"></p>
+
+                    <button class="gold-button add-to-cart" type="button" data-add-to-cart="imperial-oil">Add to cart</button>
+
                 </article>
 
                 <article class="product">
@@ -174,6 +189,10 @@
                     <p class="ritual-note">
                         Step one of <a href="index.html#ritual">the ritual</a>: Nourish
                     </p>
+
+                    <p class="price" data-price="cashmere-masque"></p>
+
+                    <button class="gold-button add-to-cart" type="button" data-add-to-cart="cashmere-masque">Add to cart</button>
 
                 </article>
 
@@ -272,6 +291,8 @@
 
     </dialog>
 
+    <script src="assets/products.js"></script>
+    <script src="assets/cart.js"></script>
     <script src="assets/haircare.js"></script>
 
 </body>
