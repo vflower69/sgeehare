@@ -11,11 +11,11 @@ window.SUGI_SHOP = {
     // Paste your deployed Cloudflare Worker address here (see SETUP.md),
     // for example "https://sugi-checkout.yourname.workers.dev/checkout".
     // While this is empty the cart works, but Checkout says it isn't open yet.
-    checkoutUrl: "",
+    checkoutUrl: "https://sugi-checkout.emilyli889.workers.dev/checkout",
 
     // Your Stripe PUBLISHABLE key (starts with pk_test_ or pk_live_). This one is
     // safe to put on the website. Never put a secret (sk_) or restricted (rk_) key here.
-    publishableKey: "",
+    publishableKey: "pk_test_51UfplFHcHuWiWYNQLAaQrou5ebHtqfUzCyElntg5sNjqpGnkgf7JbQkX5uEGla2hpqXiIOCrMmJT1XsBcLaVxfuA00ad9dHiZb",
 
     currency: "USD",
 
