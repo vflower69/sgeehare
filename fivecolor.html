@@ -12,12 +12,16 @@
     <meta name="theme-color" content="#F8F4EA">
 
     <link rel="stylesheet" href="assets/fivecolor.css">
+    <link rel="stylesheet" href="assets/cart.css">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500&family=Noto+Serif+SC:wght@300;400&display=swap"
         rel="stylesheet">
+
+    <!-- Stripe.js must load from Stripe (never self-hosted) -->
+    <script src="https://js.stripe.com/dahlia/stripe.js"></script>
 </head>
 
 <body>
@@ -54,7 +58,7 @@
                 <figure class="swatch">
 
                     <div class="swatch-frame">
-                        <img src="images/fivecolor-honey-peach-pink.png"
+                        <img src="images/fivecolor-honey-peach-pink.jpg"
                             alt="Honey peach pink"
                             loading="lazy"
                             onerror="this.hidden = true">
@@ -62,12 +66,16 @@
 
                     <figcaption><span lang="zh-Hans">蜜桃粉</span>--Honey Peach Pink</figcaption>
 
+                    <p class="price" data-price="fivecolor-honey-peach-pink"></p>
+
+                    <button class="gold-button add-to-cart" type="button" data-add-to-cart="fivecolor-honey-peach-pink">Add to cart</button>
+
                 </figure>
 
                 <figure class="swatch">
 
                     <div class="swatch-frame">
-                        <img src="images/fivecolor-citrus-peel-orange.png"
+                        <img src="images/fivecolor-citrus-peel-orange.jpg"
                             alt="Citrus peel orange"
                             loading="lazy"
                             onerror="this.hidden = true">
@@ -75,12 +83,16 @@
 
                     <figcaption><span lang="zh-Hans">陈皮橘</span>--Citrus Peel Orange</figcaption>
 
+                    <p class="price" data-price="fivecolor-citrus-peel-orange"></p>
+
+                    <button class="gold-button add-to-cart" type="button" data-add-to-cart="fivecolor-citrus-peel-orange">Add to cart</button>
+
                 </figure>
 
                 <figure class="swatch">
 
                     <div class="swatch-frame">
-                        <img src="images/fivecolor-amber-yellow.png"
+                        <img src="images/fivecolor-amber-yellow.jpg"
                             alt="Amber yellow"
                             loading="lazy"
                             onerror="this.hidden = true">
@@ -88,12 +100,16 @@
 
                     <figcaption><span lang="zh-Hans">琥珀黄</span>--Amber Yellow</figcaption>
 
+                    <p class="price" data-price="fivecolor-amber-yellow"></p>
+
+                    <button class="gold-button add-to-cart" type="button" data-add-to-cart="fivecolor-amber-yellow">Add to cart</button>
+
                 </figure>
 
                 <figure class="swatch">
 
                     <div class="swatch-frame">
-                        <img src="images/fivecolor-taro-lavender.png"
+                        <img src="images/fivecolor-taro-lavender.jpg"
                             alt="Taro lavender"
                             loading="lazy"
                             onerror="this.hidden = true">
@@ -101,18 +117,26 @@
 
                     <figcaption><span lang="zh-Hans">山芋紫</span>--Taro Lavender</figcaption>
 
+                    <p class="price" data-price="fivecolor-taro-lavender"></p>
+
+                    <button class="gold-button add-to-cart" type="button" data-add-to-cart="fivecolor-taro-lavender">Add to cart</button>
+
                 </figure>
 
                 <figure class="swatch">
 
                     <div class="swatch-frame">
-                        <img src="images/fivecolor-agate-red.png"
+                        <img src="images/fivecolor-agate-red.jpg"
                             alt="Agate red"
                             loading="lazy"
                             onerror="this.hidden = true">
                     </div>
 
                     <figcaption><span lang="zh-Hans">玛瑙红</span>--Agate Red</figcaption>
+
+                    <p class="price" data-price="fivecolor-agate-red"></p>
+
+                    <button class="gold-button add-to-cart" type="button" data-add-to-cart="fivecolor-agate-red">Add to cart</button>
 
                 </figure>
 
@@ -174,12 +198,14 @@
 
             <div class="field">
                 <label for="contact-name">Name</label>
-                <input id="contact-name" name="name" type="text" autocomplete="name" required>
+                <input id="contact-name" name="name" type="text" autocomplete="name" aria-describedby="contact-name-error" required>
+                <p class="field-error" id="contact-name-error" role="alert"></p>
             </div>
 
             <div class="field">
                 <label for="contact-email">Email</label>
-                <input id="contact-email" name="email" type="email" autocomplete="email" required>
+                <input id="contact-email" name="email" type="email" autocomplete="email" aria-describedby="contact-email-error" required>
+                <p class="field-error" id="contact-email-error" role="alert"></p>
             </div>
 
             <div class="field">
@@ -194,12 +220,14 @@
 
             <div class="field">
                 <label for="contact-subject">Subject</label>
-                <input id="contact-subject" name="subject" type="text" required>
+                <input id="contact-subject" name="subject" type="text" aria-describedby="contact-subject-error" required>
+                <p class="field-error" id="contact-subject-error" role="alert"></p>
             </div>
 
             <div class="field">
                 <label for="contact-body">Body</label>
-                <textarea id="contact-body" name="body" rows="5" required></textarea>
+                <textarea id="contact-body" name="body" rows="5" aria-describedby="contact-body-error" required></textarea>
+                <p class="field-error" id="contact-body-error" role="alert"></p>
             </div>
 
             <div class="form-actions">
@@ -213,6 +241,8 @@
 
     </dialog>
 
+    <script src="assets/products.js"></script>
+    <script src="assets/cart.js"></script>
     <script src="assets/fivecolor.js"></script>
 
 </body>
