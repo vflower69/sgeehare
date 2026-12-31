@@ -48,57 +48,57 @@ window.SUGI_SHOP = {
         "purple-toning-shampoo": {
             name: "SUGi Purple Toning Shampoo",
             price: 3600,
-            image: "images/sugi-purple-toning-shampoo.png"
+            image: "images/sugi-purple-toning-shampoo.jpg"
         },
         "purple-toning-conditioner": {
             name: "SUGi Purple Toning Conditioner",
             price: 4000,
-            image: "images/sugi-purple-toning-conditioner.png"
+            image: "images/sugi-purple-toning-conditioner.jpg"
         },
         "tea-jadeite-green": {
             name: "SUGi Jadeite Green Hair Color",
             price: 3200,
-            image: "images/tea-jadeite-green.png"
+            image: "images/tea-jadeite-green.jpg"
         },
         "tea-milk-tea-brown": {
             name: "SUGi Milk Tea Brown Hair Color",
             price: 3200,
-            image: "images/tea-milk-tea-brown.png"
+            image: "images/tea-milk-tea-brown.jpg"
         },
         "temple-azure-dragon-blue": {
             name: "SUGi Azure Dragon Blue Hair Color",
             price: 3200,
-            image: "images/temple-azure-dragon-blue.png"
+            image: "images/temple-azure-dragon-blue.jpg"
         },
         "temple-deep-ink-black": {
             name: "SUGi Deep Ink Black Hair Color",
             price: 3200,
-            image: "images/temple-deep-ink-black.png"
+            image: "images/temple-deep-ink-black.jpg"
         },
         "fivecolor-honey-peach-pink": {
             name: "SUGi Honey Peach Pink Hair Color",
             price: 3200,
-            image: "images/fivecolor-honey-peach-pink.png"
+            image: "images/fivecolor-honey-peach-pink.jpg"
         },
         "fivecolor-citrus-peel-orange": {
             name: "SUGi Citrus Peel Orange Hair Color",
             price: 3200,
-            image: "images/fivecolor-citrus-peel-orange.png"
+            image: "images/fivecolor-citrus-peel-orange.jpg"
         },
         "fivecolor-amber-yellow": {
             name: "SUGi Amber Yellow Hair Color",
             price: 3200,
-            image: "images/fivecolor-amber-yellow.png"
+            image: "images/fivecolor-amber-yellow.jpg"
         },
         "fivecolor-taro-lavender": {
             name: "SUGi Taro Lavender Hair Color",
             price: 3200,
-            image: "images/fivecolor-taro-lavender.png"
+            image: "images/fivecolor-taro-lavender.jpg"
         },
         "fivecolor-agate-red": {
             name: "SUGi Agate Red Hair Color",
             price: 3200,
-            image: "images/fivecolor-agate-red.png"
+            image: "images/fivecolor-agate-red.jpg"
         },
         "styling-paste": {
             name: "莫桑山铜 Moissanite Orichalcum Styling Paste",
