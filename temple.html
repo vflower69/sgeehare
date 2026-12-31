@@ -12,12 +12,16 @@
     <meta name="theme-color" content="#F8F4EA">
 
     <link rel="stylesheet" href="assets/temple.css">
+    <link rel="stylesheet" href="assets/cart.css">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500&family=Noto+Serif+SC:wght@300;400&display=swap"
         rel="stylesheet">
+
+    <!-- Stripe.js must load from Stripe (never self-hosted) -->
+    <script src="https://js.stripe.com/dahlia/stripe.js"></script>
 </head>
 
 <body>
@@ -54,7 +58,7 @@
                 <figure class="swatch">
 
                     <div class="swatch-frame">
-                        <img src="images/temple-azure-dragon-blue.png"
+                        <img src="images/temple-azure-dragon-blue.jpg"
                             alt="Azure dragon blue"
                             loading="lazy"
                             onerror="this.hidden = true">
@@ -62,18 +66,26 @@
 
                     <figcaption><span lang="zh-Hans">青龙蓝</span>--Azure Dragon Blue</figcaption>
 
+                    <p class="price" data-price="temple-azure-dragon-blue"></p>
+
+                    <button class="gold-button add-to-cart" type="button" data-add-to-cart="temple-azure-dragon-blue">Add to cart</button>
+
                 </figure>
 
                 <figure class="swatch">
 
                     <div class="swatch-frame">
-                        <img src="images/temple-deep-ink-black.png"
+                        <img src="images/temple-deep-ink-black.jpg"
                             alt="Deep ink black"
                             loading="lazy"
                             onerror="this.hidden = true">
                     </div>
 
                     <figcaption><span lang="zh-Hans">玄墨黑</span>--Deep Ink Black</figcaption>
+
+                    <p class="price" data-price="temple-deep-ink-black"></p>
+
+                    <button class="gold-button add-to-cart" type="button" data-add-to-cart="temple-deep-ink-black">Add to cart</button>
 
                 </figure>
 
@@ -135,12 +147,14 @@
 
             <div class="field">
                 <label for="contact-name">Name</label>
-                <input id="contact-name" name="name" type="text" autocomplete="name" required>
+                <input id="contact-name" name="name" type="text" autocomplete="name" aria-describedby="contact-name-error" required>
+                <p class="field-error" id="contact-name-error" role="alert"></p>
             </div>
 
             <div class="field">
                 <label for="contact-email">Email</label>
-                <input id="contact-email" name="email" type="email" autocomplete="email" required>
+                <input id="contact-email" name="email" type="email" autocomplete="email" aria-describedby="contact-email-error" required>
+                <p class="field-error" id="contact-email-error" role="alert"></p>
             </div>
 
             <div class="field">
@@ -155,12 +169,14 @@
 
             <div class="field">
                 <label for="contact-subject">Subject</label>
-                <input id="contact-subject" name="subject" type="text" required>
+                <input id="contact-subject" name="subject" type="text" aria-describedby="contact-subject-error" required>
+                <p class="field-error" id="contact-subject-error" role="alert"></p>
             </div>
 
             <div class="field">
                 <label for="contact-body">Body</label>
-                <textarea id="contact-body" name="body" rows="5" required></textarea>
+                <textarea id="contact-body" name="body" rows="5" aria-describedby="contact-body-error" required></textarea>
+                <p class="field-error" id="contact-body-error" role="alert"></p>
             </div>
 
             <div class="form-actions">
@@ -174,6 +190,8 @@
 
     </dialog>
 
+    <script src="assets/products.js"></script>
+    <script src="assets/cart.js"></script>
     <script src="assets/temple.js"></script>
 
 </body>
